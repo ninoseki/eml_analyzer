@@ -1,12 +1,12 @@
 from urllib.parse import urlparse
 
-import httpx
+import httpx2
 from starlette.datastructures import Secret
 
 from backend import schemas
 
 
-class UrlScan(httpx.AsyncClient):
+class UrlScan(httpx2.AsyncClient):
     def __init__(self, api_key: Secret) -> None:
         super().__init__(
             base_url="https://urlscan.io", headers={"api-key": str(api_key)}

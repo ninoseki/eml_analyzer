@@ -1,10 +1,10 @@
-import httpx
+import httpx2
 from starlette.datastructures import Secret
 
 from backend import schemas
 
 
-class EmailRep(httpx.AsyncClient):
+class EmailRep(httpx2.AsyncClient):
     def __init__(self, api_key: Secret) -> None:
         super().__init__(
             base_url="https://emailrep.io",
